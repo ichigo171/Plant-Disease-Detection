@@ -1,0 +1,32 @@
+Model: efficientnet
+Overall Accuracy: 99.52%
+
+                                                    precision    recall  f1-score   support
+
+                                Apple — Apple scab      1.000     1.000     1.000       202
+                                 Apple — Black rot      1.000     1.000     1.000       199
+                          Apple — Cedar apple rust      1.000     1.000     1.000       176
+                                   Apple — healthy      1.000     1.000     1.000       201
+Corn (maize) — Cercospora leaf spot Gray leaf spot      0.970     0.994     0.982       164
+                       Corn (maize) — Common rust       1.000     0.995     0.997       191
+               Corn (maize) — Northern Leaf Blight      0.989     0.974     0.982       191
+                            Corn (maize) — healthy      1.000     1.000     1.000       186
+                     Pepper  bell — Bacterial spot      1.000     1.000     1.000        99
+                            Pepper  bell — healthy      1.000     1.000     1.000       148
+                             Potato — Early blight      1.000     0.990     0.995       100
+                              Potato — Late blight      1.000     1.000     1.000       100
+                                  Potato — healthy      1.000     1.000     1.000        15
+                             Tomato Bacterial spot      1.000     0.991     0.995       213
+                               Tomato Early blight      0.990     1.000     0.995       100
+                                Tomato Late blight      1.000     0.995     0.997       191
+                                  Tomato Leaf Mold      0.990     1.000     0.995        95
+                         Tomato Septoria leaf spot      0.994     0.989     0.992       177
+       Tomato Spider mites Two spotted spider mite      1.000     0.976     0.988       168
+                               Tomato  Target Spot      0.959     1.000     0.979       140
+             Tomato  Tomato YellowLeaf  Curl Virus      0.997     1.000     0.998       321
+                       Tomato  Tomato mosaic virus      1.000     1.000     1.000        37
+                                    Tomato healthy      1.000     1.000     1.000       159
+
+                                          accuracy                          0.995      3573
+                                         macro avg      0.995     0.996     0.995      3573
+                                      weighted avg      0.995     0.995     0.995      3573

@@ -1,0 +1,32 @@
+Model: mobilenet
+Overall Accuracy: 99.22%
+
+                                                    precision    recall  f1-score   support
+
+                                Apple — Apple scab      1.000     1.000     1.000       202
+                                 Apple — Black rot      1.000     1.000     1.000       199
+                          Apple — Cedar apple rust      1.000     1.000     1.000       176
+                                   Apple — healthy      1.000     1.000     1.000       201
+Corn (maize) — Cercospora leaf spot Gray leaf spot      0.964     0.988     0.976       164
+                       Corn (maize) — Common rust       1.000     0.995     0.997       191
+               Corn (maize) — Northern Leaf Blight      0.984     0.969     0.976       191
+                            Corn (maize) — healthy      1.000     1.000     1.000       186
+                     Pepper  bell — Bacterial spot      0.980     1.000     0.990        99
+                            Pepper  bell — healthy      1.000     1.000     1.000       148
+                             Potato — Early blight      1.000     0.990     0.995       100
+                              Potato — Late blight      1.000     0.980     0.990       100
+                                  Potato — healthy      1.000     1.000     1.000        15
+                             Tomato Bacterial spot      1.000     1.000     1.000       213
+                               Tomato Early blight      1.000     0.970     0.985       100
+                                Tomato Late blight      0.995     0.995     0.995       191
+                                  Tomato Leaf Mold      1.000     0.989     0.995        95
+                         Tomato Septoria leaf spot      0.994     0.994     0.994       177
+       Tomato Spider mites Two spotted spider mite      1.000     0.952     0.976       168
+                               Tomato  Target Spot      0.914     0.993     0.952       140
+             Tomato  Tomato YellowLeaf  Curl Virus      1.000     0.997     0.998       321
+                       Tomato  Tomato mosaic virus      1.000     1.000     1.000        37
+                                    Tomato healthy      0.988     1.000     0.994       159
+
+                                          accuracy                          0.992      3573
+                                         macro avg      0.992     0.992     0.992      3573
+                                      weighted avg      0.992     0.992     0.992      3573

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered plant disease detection using deep learning. Upload a leaf image to identify diseases and get treatment recommendations.">
+    <title>PlantGuard AI — Plant Disease Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="leaf leaf-1">🍃</div>
+        <div class="leaf leaf-2">🌿</div>
+        <div class="leaf leaf-3">🍂</div>
+        <div class="leaf leaf-4">🌱</div>
+        <div class="leaf leaf-5">🍃</div>
+        <div class="particle p1"></div>
+        <div class="particle p2"></div>
+        <div class="particle p3"></div>
+        <div class="particle p4"></div>
+        <div class="particle p5"></div>
+        <div class="particle p6"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">🌿</span>
+                <div class="logo-text">
+                    <h1>PlantGuard AI</h1>
+                    <span class="tagline">Deep Learning Disease Detection</span>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-chip">
+                    <span class="stat-value">{{ num_classes }}</span>
+                    <span class="stat-label">Diseases</span>
+                </div>
+                <div class="stat-chip">
+                    <span class="stat-value">5</span>
+                    <span class="stat-label">Crop Types</span>
+                </div>
+                <div class="stat-chip">
+                    <span class="stat-value">AI</span>
+                    <span class="stat-label">Powered</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+        <div class="container">
+            <!-- Upload Section -->
+            <section class="upload-section" id="upload-section">
+                <div class="glass-card upload-card">
+                    <div class="card-header">
+                        <h2>🔬 Analyze Leaf Image</h2>
+                        <p>Upload a photo of a plant leaf to detect potential diseases</p>
+                    </div>
+
+                    <!-- Model Selection -->
+                    <div class="model-selector" id="model-selector">
+                        <label class="model-label">Select Model</label>
+                        <div class="model-options">
+                            <button class="model-btn active" data-model="efficientnet" id="btn-efficientnet">
+                                <span class="model-icon">⚡</span>
+                                <span class="model-name">EfficientNet-B0</span>
+                                <span class="model-desc">High Accuracy</span>
+                            </button>
+                            <button class="model-btn" data-model="mobilenet" id="btn-mobilenet">
+                                <span class="model-icon">🚀</span>
+                                <span class="model-name">MobileNetV2</span>
+                                <span class="model-desc">Fast & Light</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Drop Zone -->
+                    <div class="drop-zone" id="drop-zone">
+                        <div class="drop-content" id="drop-content">
+                            <div class="drop-icon">📷</div>
+                            <p class="drop-text">Drag & drop a leaf image here</p>
+                            <p class="drop-subtext">or click to browse files</p>
+                            <span class="drop-formats">JPG, PNG, BMP, WebP • Max 16MB</span>
+                        </div>
+                        <img class="preview-image" id="preview-image" alt="Uploaded leaf preview">
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons" id="action-buttons">
+                        <button class="btn btn-secondary" id="btn-clear" style="display: none;">
+                            <span>✕</span> Clear
+                        </button>
+                        <button class="btn btn-primary" id="btn-analyze" disabled>
+                            <span class="btn-icon">🔬</span>
+                            <span class="btn-text">Analyze Image</span>
+                            <div class="btn-loader" id="btn-loader"></div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="results-section" style="display: none;">
+                <!-- Top Prediction -->
+                <div class="glass-card result-card" id="result-card">
+                    <div class="result-header">
+                        <div class="result-status" id="result-status">
+                            <span class="status-icon" id="status-icon">✅</span>
+                            <span class="status-text" id="status-text">Analysis Complete</span>
+                        </div>
+                        <div class="result-model" id="result-model">EfficientNet-B0</div>
+                    </div>
+
+                    <div class="result-body">
+                        <!-- Disease Name -->
+                        <div class="disease-header" id="disease-header">
+                            <h3 class="disease-name" id="disease-name">—</h3>
+                            <span class="disease-crop" id="disease-crop">—</span>
+                        </div>
+
+                        <!-- Confidence Meter -->
+                        <div class="confidence-section">
+                            <div class="confidence-label">
+                                <span>Confidence</span>
+                                <span class="confidence-value" id="confidence-value">0%</span>
+                            </div>
+                            <div class="confidence-bar-track">
+                                <div class="confidence-bar" id="confidence-bar"></div>
+                            </div>
+                        </div>
+
+                        <!-- Severity Badge -->
+                        <div class="severity-section" id="severity-section">
+                            <span class="severity-label">Severity:</span>
+                            <span class="severity-badge" id="severity-badge">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top-5 Predictions -->
+                <div class="glass-card predictions-card">
+                    <h3 class="card-title">📊 Top Predictions</h3>
+                    <div class="predictions-list" id="predictions-list"></div>
+                </div>
+
+                <!-- Disease Info -->
+                <div class="glass-card info-card" id="info-card">
+                    <h3 class="card-title">📋 Disease Information</h3>
+
+                    <div class="info-description" id="info-description"></div>
+
+                    <div class="info-grid">
+                        <div class="info-panel" id="symptoms-panel">
+                            <h4><span class="panel-icon">🔍</span> Symptoms</h4>
+                            <ul id="symptoms-list"></ul>
+                        </div>
+                        <div class="info-panel" id="treatment-panel">
+                            <h4><span class="panel-icon">💊</span> Treatment</h4>
+                            <ul id="treatment-list"></ul>
+                        </div>
+                    </div>
+
+                    <div class="info-panel prevention-panel" id="prevention-panel">
+                        <h4><span class="panel-icon">🛡️</span> Prevention</h4>
+                        <p id="prevention-text"></p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>PlantGuard AI — Powered by EfficientNet & MobileNetV2 • {{ num_classes }} Disease Classes</p>
+    </footer>
+
+    <script>
+        // ──────────── State ────────────
+        let selectedModel = 'efficientnet';
+        let selectedFile = null;
+
+        // ──────────── Elements ────────────
+        const dropZone = document.getElementById('drop-zone');
+        const dropContent = document.getElementById('drop-content');
+        const previewImage = document.getElementById('preview-image');
+        const fileInput = document.getElementById('file-input');
+        const btnAnalyze = document.getElementById('btn-analyze');
+        const btnClear = document.getElementById('btn-clear');
+        const btnLoader = document.getElementById('btn-loader');
+        const resultsSection = document.getElementById('results-section');
+
+        // ──────────── Model Selection ────────────
+        document.querySelectorAll('.model-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.model-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedModel = btn.dataset.model;
+            });
+        });
+
+        // ──────────── File Upload ────────────
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('drag-over');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) handleFile(files[0]);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) handleFile(e.target.files[0]);
+        });
+
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showError('Please upload a valid image file.');
+                return;
+            }
+            if (file.size > 16 * 1024 * 1024) {
+                showError('File too large. Maximum size is 16MB.');
+                return;
+            }
+
+            selectedFile = file;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImage.src = e.target.result;
+                previewImage.style.display = 'block';
+                dropContent.style.display = 'none';
+                dropZone.classList.add('has-image');
+                btnAnalyze.disabled = false;
+                btnClear.style.display = 'flex';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ──────────── Clear ────────────
+        btnClear.addEventListener('click', () => {
+            selectedFile = null;
+            previewImage.style.display = 'none';
+            previewImage.src = '';
+            dropContent.style.display = 'flex';
+            dropZone.classList.remove('has-image');
+            btnAnalyze.disabled = true;
+            btnClear.style.display = 'none';
+            resultsSection.style.display = 'none';
+            fileInput.value = '';
+        });
+
+        // ──────────── Analyze ────────────
+        btnAnalyze.addEventListener('click', async () => {
+            if (!selectedFile) return;
+
+            // Loading state
+            btnAnalyze.classList.add('loading');
+            btnAnalyze.disabled = true;
+            document.querySelector('.btn-text').textContent = 'Analyzing...';
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+            formData.append('model', selectedModel);
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    body: formData,
+                });
+                const data = await response.json();
+
+                if (data.error) {
+                    showError(data.error);
+                } else {
+                    displayResults(data);
+                }
+            } catch (err) {
+                showError('Connection failed. Is the server running?');
+            } finally {
+                btnAnalyze.classList.remove('loading');
+                btnAnalyze.disabled = false;
+                document.querySelector('.btn-text').textContent = 'Analyze Image';
+            }
+        });
+
+        // ──────────── Display Results ────────────
+        function displayResults(data) {
+            resultsSection.style.display = 'block';
+            resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            const top = data.predictions[0];
+            const info = data.disease_info;
+            const isHealthy = info.severity === 'None';
+
+            // Status
+            document.getElementById('status-icon').textContent = isHealthy ? '✅' : '⚠️';
+            document.getElementById('status-text').textContent = isHealthy ? 'Plant is Healthy!' : 'Disease Detected';
+            document.getElementById('result-card').className = `glass-card result-card ${isHealthy ? 'healthy' : 'diseased'}`;
+
+            // Model
+            document.getElementById('result-model').textContent =
+                data.model === 'efficientnet' ? 'EfficientNet-B0' : 'MobileNetV2';
+
+            // Disease info
+            document.getElementById('disease-name').textContent = info.disease;
+            document.getElementById('disease-crop').textContent = `🌱 ${info.crop}`;
+
+            // Confidence bar — animate
+            const confBar = document.getElementById('confidence-bar');
+            const confValue = document.getElementById('confidence-value');
+            confBar.style.width = '0%';
+            confValue.textContent = '0%';
+
+            setTimeout(() => {
+                confBar.style.width = `${top.confidence}%`;
+                confBar.style.backgroundColor = getConfColor(top.confidence);
+                animateNumber(confValue, 0, top.confidence, 800);
+            }, 300);
+
+            // Severity
+            const severityBadge = document.getElementById('severity-badge');
+            severityBadge.textContent = info.severity;
+            severityBadge.style.backgroundColor = info.severity_color;
+            severityBadge.style.color = ['None', 'Low'].includes(info.severity) ? '#1a1a2e' : '#fff';
+
+            // Top-5 predictions
+            const predList = document.getElementById('predictions-list');
+            predList.innerHTML = '';
+            data.predictions.forEach((pred, i) => {
+                const item = document.createElement('div');
+                item.className = 'prediction-item';
+                item.style.animationDelay = `${i * 0.1}s`;
+                item.innerHTML = `
+                    <div class="pred-rank">#${i + 1}</div>
+                    <div class="pred-info">
+                        <span class="pred-name">${pred.label}</span>
+                        <div class="pred-bar-track">
+                            <div class="pred-bar" style="width: ${pred.confidence}%; background: ${getConfColor(pred.confidence)};"></div>
+                        </div>
+                    </div>
+                    <span class="pred-conf">${pred.confidence.toFixed(1)}%</span>
+                `;
+                predList.appendChild(item);
+            });
+
+            // Disease description
+            document.getElementById('info-description').textContent = info.description;
+
+            // Symptoms
+            const symptomsList = document.getElementById('symptoms-list');
+            symptomsList.innerHTML = '';
+            (info.symptoms || []).forEach(s => {
+                const li = document.createElement('li');
+                li.textContent = s;
+                symptomsList.appendChild(li);
+            });
+
+            // Treatment
+            const treatmentList = document.getElementById('treatment-list');
+            treatmentList.innerHTML = '';
+            (info.treatment || []).forEach(t => {
+                const li = document.createElement('li');
+                li.textContent = t;
+                treatmentList.appendChild(li);
+            });
+
+            // Prevention
+            document.getElementById('prevention-text').textContent = info.prevention || '';
+        }
+
+        // ──────────── Helpers ────────────
+        function getConfColor(conf) {
+            if (conf >= 85) return '#2ecc71';
+            if (conf >= 60) return '#f1c40f';
+            return '#e74c3c';
+        }
+
+        function animateNumber(el, start, end, duration) {
+            const range = end - start;
+            const startTime = performance.now();
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+                el.textContent = (start + range * eased).toFixed(1) + '%';
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        function showError(msg) {
+            alert(msg); // Simple for now — could be replaced with a toast
+        }
+
+        // ──────────── Init: Check Available Models ────────────
+        fetch('/api/model-info')
+            .then(res => res.json())
+            .then(data => {
+                data.models.forEach(m => {
+                    const btn = document.getElementById(`btn-${m.name}`);
+                    if (btn && !m.available) {
+                        btn.classList.add('unavailable');
+                        btn.querySelector('.model-desc').textContent = 'Not Trained';
+                    }
+                });
+            })
+            .catch(() => {});
+    </script>
+</body>
+</html>
